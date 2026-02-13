@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Areas y Perimetros</title>
+</head>
+<body>
+    <h1>Calculadora de Áreas y Perímetros</h1>
+
+    <h2>Área del cuadrado</h2>
+    Lado: <input type="number" id="ladoCuadrado">
+    <button onclick="areaCuadrado()">Calcular</button>
+    <p id="resultadoCuadrado"></p>
+
+    <script>
+        function areaCuadrado() {
+            const lado = document.getElementById('ladoCuadrado').value;
+            fetch('http://localhost:3000/area/cuadrado', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ lado: Number(lado) })
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('resultadoCuadrado').innerText = 'Área: ' + data.area;
+            });
+        }
+    </script>
+</body>
+</html>
